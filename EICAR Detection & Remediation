@@ -1,0 +1,35 @@
+Malware Lab Practice | EICAR Detection & Remediation
+
+Practiced safe antivirus testing in my isolated lab:
+BlackArch Linux (analyst) → Windows 7 (target)
+
+What I did:
+• Created EICAR test file on BlackArch
+• Verified SHA256 hash
+• Updated ClamAV with freshclam
+• Detected: Eicar-Test-Signature FOUND
+• Moved infected file to quarantine
+
+Windows side became a full diagnosis exercise:
+• Microsoft Security Essentials installed, but scan failed
+• New ClamAV crashed on Windows 7
+• ClamWin scanned successfully, but detected nothing
+
+Root cause found by hash checking:
+Windows file hash was mismatched.
+Name was correct. Size was 68 bytes. Still, signature failed.
+
+After transferring the correct-hash file:
+Windows Defender suddenly detected it:
+Tool:Win32/EICAR_Test_File
+Alert Level: Severe
+Action: Remove
+Status: Succeeded
+
+Biggest lesson:
+Name and size can lie. Hash is identity.
+
+A scanner installed is not a scanner working.
+Verify service, definitions, engine, logs, and hash.
+
+#CyberSecurity #CEH #SOCAnalyst #MalwareAnalysis #BlackArch #Linux #WindowsSecurity #BlueTeam #ArcMind
